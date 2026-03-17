@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Planos - Barbearia do Fá</title>
+  <style>
+  *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* BODY */
+body{
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color:#fff;
+  background-image:url('imagens/fundo-barbearia.jpg');
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+}
+
+/* NAVBAR */
+nav{
+  background:#000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:50px 40px;
+}
+
+nav h2{
+  font-size:1.8rem;
+}
+
+nav a{
+  color:#fff;
+  margin-left:80px;
+  text-decoration:none;
+  font-size:1.3rem;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#ffd700;
+}
+
+    .planos {
+      padding: 60px 20px;
+      text-align: center;
+      background-color: rgba(0,0,0,0.6); /* overlay para destacar */
+    }
+
+    .planos h2 {
+      font-size: 2.5em;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+    }
+
+    .planos p {
+      font-size: 1.2em;
+      margin-bottom: 40px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+
+    .planos-container {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .plano {
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 25px;
+      width: 280px;
+      transition: transform 0.3s ease;
+    }
+
+    .plano:hover {
+      transform: scale(1.05);
+    }
+
+    .plano h3 {
+      margin-bottom: 15px;
+      color: #ffd700;
+    }
+
+    .plano p {
+      font-size: 0.95em;
+      margin-bottom: 20px;
+    }
+
+    .plano .preco {
+      display: block;
+      font-size: 1.2em;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #fff;
+    }
+
+    .btn-assinar {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #ffd700;
+      color: #000;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .btn-assinar:hover {
+      background-color: #e6c200;
+    }
+/* WHATSAPP */
+.btn-whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:60px;
+  height:60px;
+  z-index:999;
+}
+
+.btn-whatsapp img{
+  width:100%;
+}
+
+/* FOOTER */
+footer{
+  background:#000;
+  text-align:center;
+  padding:10px 20px;
+}
+
+footer h3{
+  color:#ffd700;
+  margin-bottom:10px;
+}
+
+footer p{
+  color:#aaa;
+  margin:8px 0;
+}
+
+footer hr{
+  margin:25px auto;
+  width:80%;
+  border-color:#333;
+}
+
+
+  </style>
+</head>
+<body>
+<!-- NAVBAR -->
+  <nav>
+    <h2>barbearia do fa</h2>
+
+    <div>
+      <a href="index.html">Início</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="planos.html">Planos</a>
+      <a href="servicos.html">nossos serviços</a>
+    </div>
+  </nav>
+
+  <section id="planos" class="planos">
+    <h2>Nossos Planos</h2>
+    <p>Escolha o plano que combina com você e aproveite benefícios exclusivos.</p>
+
+    <div class="planos-container">
+      <div class="plano">
+        <h3>Plano Básico</h3>
+        <p>Inclui 1 corte por mês, além de descontos exclusivos em todos os serviços adicionais para você.</p>
+        <span class="preco">R$ 80/mês</span>
+         <a href="contato.html" class="btn-assinar">Assinar</a>
+      </div>
+
+      <div class="plano">
+        <h3>Plano Premium</h3>
+        <p>Inclui 2 cortes + 2 barbas por mês, além de prioridade no agendamento.</p>
+        <span class="preco">R$ 150/mês</span>
+         <a href="contato.html" class="btn-assinar">Assinar</a>
+      </div>
+
+      <div class="plano">
+        <h3>Plano VIP</h3>
+        <p>Cortes e barbas ilimitados, produtos exclusivos e atendimento personalizado.</p>
+        <span class="preco">R$ 300/mês</span>
+        <a href="contato.html" class="btn-assinar">Assinar</a>
+      </div>
+    </div>
+  </section>
+    <!-- BOTÃO WHATS -->
+  <a href="#" class="btn-whatsapp">
+    <img src="imagens/whatsapp.png" alt="WhatsApp">
+  </a>
+
+  <!-- RODAPÉ -->
+  <footer>
+
+    <h3>Barbearia do Fa</h3>
+
+    <p>📍 Rua Exemplo, 123 — Bairro Centro</p>
+    <p>📞 Telefone/WhatsApp: (xx) xxxxxx-xxxx</p>
+    <p>✉ Email: contato@barbearia.com.br</p>
+    <p>⏰ Seg–Sex: 9h às 19h | Sáb: 9h às 16h</p>
+
+    <hr>
+
+    <p>© 2026 Barbearia do Fa — Todos os direitos reservados</p>
+
+  </footer>
+</body></html>

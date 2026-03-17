@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contato - Barbearia do Fá</title>
+  <style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+    /* BODY */
+body{
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color:#fff;
+  background-image:url('imagens/fundo-barbearia.jpg');
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+}
+
+header{
+  padding: 15px 60px;
+}
+
+/* NAVBAR */
+nav{
+  background:#000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:50px 40px;
+}
+
+nav h2{
+  font-size:1.8rem;
+}
+
+nav a{
+  color:#fff;
+  margin-left:80px;
+  text-decoration:none;
+  font-size:1.3rem;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#ffd700;
+}
+
+    .form-container {
+      max-width: 500px;
+      margin: 80px auto;
+      background-color: rgba(0,0,0,0.7);
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .form-container h2 {
+      margin-bottom: 20px;
+      color: #ffd700;
+    }
+
+    .form-container label {
+      display: block;
+      margin: 10px 0 5px;
+      text-align: left;
+    }
+
+    .form-container input,
+    .form-container select,
+    .form-container textarea {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      margin-bottom: 15px;
+    }
+
+    .form-container button {
+      background-color: #ffd700;
+      color: #000;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .form-container button:hover {
+      background-color: #e6c200;
+    }
+/* FOOTER */
+footer{
+  background:#000;
+  text-align:center;
+  padding:10px 20px;
+}
+
+footer h3{
+  color:#ffd700;
+  margin-bottom:10px;
+}
+
+footer p{
+  color:#aaa;
+  margin:8px 0;
+}
+
+footer hr{
+  margin:25px auto;
+  width:80%;
+  border-color:#333;
+}
+
+  </style>
+</head>
+<body>
+ <!-- NAVBAR -->
+  <nav>
+    <h2>barbearia do fa</h2>
+
+    <div>
+      <a href="index.html">Início</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="planos.html">Planos</a>
+      <a href="servicos.html">nossos serviços</a>
+    </div>
+  </nav>
+
+  <div class="form-container">
+    <h2>Assine seu Plano</h2>
+    <form action="enviar.php" method="post">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" name="nome" required>
+
+      <label for="telefone">Telefone/WhatsApp:</label>
+      <input type="text" id="telefone" name="telefone" required>
+
+      <label for="plano">Plano escolhido:</label>
+      <select id="plano" name="plano" required>
+        <option value="">Selecione...</option>
+        <option value="basico">Plano Básico</option>
+        <option value="premium">Plano Premium</option>
+        <option value="vip">Plano VIP</option>
+      </select>
+
+      <label for="mensagem">Mensagem:</label>
+      <textarea id="mensagem" name="mensagem" rows="4" placeholder="Escreva alguma observação..."></textarea>
+
+      <button type="button" onclick="alert('Formulário enviado!')">Enviar</button>
+    </form>
+  </div>
+
+   <!-- RODAPÉ -->
+  <footer>
+
+    <h3>Barbearia do Fa</h3>
+
+    <p>📍 Rua Exemplo, 123 — Bairro Centro</p>
+    <p>📞 Telefone/WhatsApp: (xx) xxxxxx-xxxx</p>
+    <p>✉ Email: contato@barbearia.com.br</p>
+    <p>⏰ Seg–Sex: 9h às 19h | Sáb: 9h às 16h</p>
+
+    <hr>
+
+    <p>© 2026 Barbearia do Fa — Todos os direitos reservados</p>
+
+  </footer>
+</body>
+</html>
