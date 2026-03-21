@@ -3,105 +3,528 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Barbearia do Fa</title>
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="style.css">
-
-  <!-- Ícones -->
+  <title>Barbearia do Fa — Cortes de Excelência</title>
+  <meta name="description" content="Barbearia do Fa — Cortes modernos, barba bem feita e atendimento de qualidade.">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 74px;
+      position: relative;
+      overflow: hidden;
+    }
 
+    .hero::before {
+      content: 'FA';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 40vw;
+      color: rgba(255,215,0,0.02);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border2);
+      border-radius: 2px;
+      padding: 6px 14px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 32px;
+      width: fit-content;
+    }
+
+    .hero-tag-dot {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    .hero-social {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-social a {
+      width: 36px; height: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted2);
+      font-size: 14px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .hero-social a:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 6vw, 7rem);
+      font-weight: 400;
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .outline {
+      -webkit-text-stroke: 1.5px var(--text);
+      color: transparent;
+    }
+
+    .hero h1 .gold { color: var(--accent); }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--muted2);
+      line-height: 1.8;
+      max-width: 380px;
+      margin-bottom: 36px;
+      border-left: 2px solid var(--accent);
+      padding-left: 16px;
+    }
+
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 52px; }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+    }
+
+    .hero-stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 3px;
+    }
+
+    /* Hero right */
+    .hero-right {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 60px 80px 0;
+    }
+
+    .hero-img-wrap {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 4px;
+      filter: grayscale(20%);
+      transition: filter 0.3s;
+    }
+
+    .hero-img-wrap:hover img { filter: grayscale(0%); }
+
+    .hero-img-badge {
+      position: absolute;
+      bottom: 24px;
+      left: -20px;
+      background: var(--accent);
+      color: #000;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      padding: 12px 20px;
+      border-radius: 2px;
+      box-shadow: 0 8px 24px rgba(255,215,0,0.3);
+    }
+
+    /* ── SERVIÇOS ── */
+    #servicos {
+      padding: 100px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 48px;
+    }
+
+    .servico-card {
+      background: var(--surface);
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s;
+    }
+
+    .servico-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+      transform-origin: left;
+    }
+
+    .servico-card:hover { background: var(--surface2); }
+    .servico-card:hover::after { transform: scaleX(1); }
+
+    .servico-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--border2);
+      line-height: 1;
+      margin-bottom: 16px;
+      transition: color 0.2s;
+    }
+
+    .servico-card:hover .servico-num { color: var(--accent); }
+
+    .servico-nome {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .servico-desc {
+      font-size: 0.85rem;
+      color: var(--muted2);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .servico-preco {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── DEPOIMENTOS ── */
+    #depoimentos {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 100px 60px;
+    }
+
+    .depo-inner { max-width: 1200px; margin: 0 auto; }
+
+    .depo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 48px;
+    }
+
+    .depo-card {
+      background: var(--surface);
+      padding: 32px;
+      transition: background 0.2s;
+    }
+
+    .depo-card:hover { background: var(--surface2); }
+
+    .depo-stars { color: var(--accent); font-size: 12px; letter-spacing: 3px; margin-bottom: 16px; }
+
+    .depo-text {
+      font-size: 0.9rem;
+      color: var(--muted2);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 24px;
+      border-left: 2px solid var(--border2);
+      padding-left: 16px;
+    }
+
+    .depo-author { display: flex; align-items: center; gap: 12px; }
+
+    .depo-avatar {
+      width: 38px; height: 38px;
+      background: var(--accent);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      color: #000;
+      flex-shrink: 0;
+    }
+
+    .depo-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .depo-info { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 40px 20px; }
+      #servicos { padding: 60px 20px; }
+      .servicos-grid { grid-template-columns: 1fr; }
+      #depoimentos { padding: 60px 20px; }
+      .depo-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
 <body>
 
-  <!-- NAVBAR -->
-  <nav>
-    <h2>Barbearia do Fa</h2>
-
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">💈</div>
     <div>
-      <a href="index.html">Início</a>
-      <a href="galeria.html">Galeria</a>
-      <a href="planos.html">Planos</a>
-      <a href="servicos.html">Nossos Serviços</a>
+      <div class="nav-logo-text">DO <span>FA</span></div>
+      <div class="nav-logo-sub">Barbearia</div>
     </div>
-  </nav>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="active">Início</a>
+    <a href="galeria.html">Galeria</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="planos.html">Planos</a>
+    <a href="contato.html" class="nav-cta">Agendar</a>
+  </div>
+</nav>
 
-  <!-- HERO -->
-  <main>
-    <div class="main-text">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag"><span class="hero-tag-dot"></span> Aberto agora — Seg a Sáb</div>
+    <div class="hero-social">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+    <h1>
+      AQUI É<br>
+      <span class="outline">SÓ</span><br>
+      <span class="gold">ESTILO.</span>
+    </h1>
+    <p class="hero-desc">
+      Cortes modernos, barba bem feita e atendimento de qualidade em um ambiente pensado pra você relaxar.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="window.location.href='contato.html'">Agendar agora ✂️</button>
+      <button class="btn-ghost" onclick="window.location.href='servicos.html'">Ver serviços →</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">8k+</div>
+        <div class="hero-stat-label">Clientes</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4.9★</div>
+        <div class="hero-stat-label">Avaliação</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">6+</div>
+        <div class="hero-stat-label">Anos</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img src="imagens/corte_moderno.jpg" alt="Barbeiro fazendo corte">
+      <div class="hero-img-badge">💈 Premium Cuts</div>
+    </div>
+  </div>
+</section>
 
-      <div class="social-icons">
-        <a href="#"><i class="fab fa-facebook"></i></a>
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>Degradê</span><span class="dot">✦</span>
+    <span>Corte Social</span><span class="dot">✦</span>
+    <span>Barba Completa</span><span class="dot">✦</span>
+    <span>Navalhado</span><span class="dot">✦</span>
+    <span>Pigmentação</span><span class="dot">✦</span>
+    <span>Tratamento Capilar</span><span class="dot">✦</span>
+    <span>Degradê</span><span class="dot">✦</span>
+    <span>Corte Social</span><span class="dot">✦</span>
+    <span>Barba Completa</span><span class="dot">✦</span>
+    <span>Navalhado</span><span class="dot">✦</span>
+    <span>Pigmentação</span><span class="dot">✦</span>
+    <span>Tratamento Capilar</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<div id="servicos">
+  <section style="padding:100px 60px;max-width:1200px;margin:0 auto;">
+    <div class="reveal">
+      <div class="section-label">O que fazemos</div>
+      <div class="section-title">Serviços em<br><span>Destaque</span></div>
+    </div>
+    <div class="servicos-grid">
+      <div class="servico-card reveal">
+        <div class="servico-num">01</div>
+        <div class="servico-nome">Corte Masculino</div>
+        <div class="servico-desc">Do clássico ao moderno, feito sob medida para o seu estilo. Acabamento com navalha.</div>
+        <div class="servico-preco">R$ 50</div>
+      </div>
+      <div class="servico-card reveal">
+        <div class="servico-num">02</div>
+        <div class="servico-nome">Barba</div>
+        <div class="servico-desc">Modelagem e acabamento impecável com navalha, toalha quente e óleo hidratante.</div>
+        <div class="servico-preco">R$ 35</div>
+      </div>
+      <div class="servico-card reveal">
+        <div class="servico-num">03</div>
+        <div class="servico-nome">Combo Corte + Barba</div>
+        <div class="servico-desc">Transforme seu visual completo. O combo mais pedido com preço especial.</div>
+        <div class="servico-preco">R$ 75</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <a href="servicos.html" class="btn-ghost">Ver todos os serviços →</a>
+    </div>
+  </section>
+</div>
+
+<!-- DEPOIMENTOS -->
+<div id="depoimentos">
+  <div class="depo-inner">
+    <div class="reveal">
+      <div class="section-label">Clientes</div>
+      <div class="section-title">O que dizem<br><span>sobre nós</span></div>
+    </div>
+    <div class="depo-grid">
+      <div class="depo-card reveal">
+        <div class="depo-stars">★★★★★</div>
+        <div class="depo-text">"Melhor corte que já fiz. Atendimento top e ainda saí me sentindo modelo de comercial."</div>
+        <div class="depo-author">
+          <div class="depo-avatar">RM</div>
+          <div>
+            <div class="depo-name">Rafael M.</div>
+            <div class="depo-info">Cliente fiel</div>
+          </div>
+        </div>
+      </div>
+      <div class="depo-card reveal">
+        <div class="depo-stars">★★★★★</div>
+        <div class="depo-text">"Ambiente confortável, barbeiro gente boa e precisão absurda no degradê. Virei cliente fixo."</div>
+        <div class="depo-author">
+          <div class="depo-avatar">LA</div>
+          <div>
+            <div class="depo-name">Lucas A.</div>
+            <div class="depo-info">Cliente há 2 anos</div>
+          </div>
+        </div>
+      </div>
+      <div class="depo-card reveal">
+        <div class="depo-stars">★★★★★</div>
+        <div class="depo-text">"Cheguei parecendo mendigo, saí parecendo CEO. Os caras fazem milagre."</div>
+        <div class="depo-author">
+          <div class="depo-avatar">GH</div>
+          <div>
+            <div class="depo-name">Gustavo H.</div>
+            <div class="depo-info">Cliente satisfeito</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHATSAPP -->
+<a href="#" class="btn-whatsapp"><img src="imagens/whatsapp.png" alt="WhatsApp"></a>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-text">DO <span>FA</span></div>
+        <p class="footer-desc">Cortes modernos, barba bem feita e atendimento de qualidade em um ambiente pensado pra você.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Páginas</h4>
+        <a href="index.html">Início</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="planos.html">Planos</a>
+        <a href="contato.html">Agendar</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <p>📍 Rua Exemplo, 123 — Centro</p>
+        <p>📞 (xx) xxxxxx-xxxx</p>
+        <p>✉ contato@barbearia.com.br</p>
+        <p>⏰ Seg–Sex: 9h–19h | Sáb: 9h–16h</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Barbearia do Fa — Todos os direitos reservados</div>
+      <div class="footer-social">
         <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
         <a href="#"><i class="fab fa-tiktok"></i></a>
       </div>
-
-      <h1>Aqui não é só cortar o cabelo.<br>É transformar o seu estilo.</h1>
-
-      <p>
-        Cortes modernos, barba bem feita e atendimento de qualidade em um
-        ambiente pensado pra você relaxar.
-      </p>
-
-      <button class="btn-contrate">Agende seu horário agora</button>
     </div>
+  </div>
+</footer>
 
-    <div class="main-image">
-      <img src="imagens/corte_moderno.jpg" alt="Barbeiro fazendo barba">
-    </div>
-  </main>
-
-  <!-- SERVIÇOS -->
-  <section id="servicos" class="servicos-destaque">
-    <h2>Serviços em Destaque</h2>
-    <p class="subtitulo">Conheça os cortes que marcaram estilo nos nossos clientes. Aqui, cada detalhe importa.</p>
-    
-    <div class="servicos-container">
-      <div class="servico">
-        <h3>Corte Masculino</h3>
-        <p>Do clássico ao moderno, feito sob medida para o seu estilo.</p>
-      </div>
-      
-      <div class="servico">
-        <h3>Barba</h3>
-        <p>Modelagem e acabamento impecável para realçar sua personalidade.</p>
-      </div>
-      
-      <div class="servico">
-        <h3>Pacote Corte + Barba</h3>
-        <p>Transforme seu visual completo com um combo especial.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- DEPOIMENTOS -->
-  <section class="depoimentos-carousel">
-    <div class="depoimento ativo">Melhor corte que já fiz. Atendimento top e ainda saí me sentindo modelo de comercial. <span>— Rafael M.</span></div>
-    <div class="depoimento">Ambiente confortável, barbeiro gente boa e precisão absurda no degradê. Virei cliente fixo. <span>— Lucas A.</span></div>
-    <div class="depoimento">Cheguei parecendo mendigo, saí parecendo CEO. Os caras fazem milagre. <span>— Gustavo H.</span></div>
-  </section>
-
-  <!-- BOTÃO WHATS -->
-  <a href="#" class="btn-whatsapp">
-    <img src="imagens/whatsapp.png" alt="WhatsApp">
-  </a>
-
-  <!-- RODAPÉ -->
-  <footer>
-    <h3>Barbearia do Fa</h3>
-
-    <p>📍 Rua Exemplo, 123 — Bairro Centro</p>
-    <p>📞 Telefone/WhatsApp: (xx) xxxxxx-xxxx</p>
-    <p>✉ Email: contato@barbearia.com.br</p>
-    <p>⏰ Seg–Sex: 9h às 19h | Sáb: 9h às 16h</p>
-
-    <hr>
-
-    <p>© 2026 Barbearia do Fa — Todos os direitos reservados</p>
-  </footer>
-
-  <!-- JS -->
-  <script src="script.js"></script>
-
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  reveals.forEach(r => r.classList.add('hidden'));
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.remove('hidden'); e.target.classList.add('visible'); }});
+  }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(r => observer.observe(r));
+</script>
 </body>
 </html>

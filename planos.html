@@ -1,254 +1,253 @@
-
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
   <meta charset="UTF-8">
-  <title>Planos - Barbearia do Fá</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planos — Barbearia do Fa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
   <style>
-  *{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-/* BODY */
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  color: #fff;
-  background-image: url('imagens/fundo-barbearia.jpg');
-  background-size: cover;
-  background-position: center;
-  background-attachment: scroll; /* 👈 troca fixed por scroll */
-}
-
-/* NAVBAR */
-nav {
-  background: #000;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 40px;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-nav h2 {
-  font-size: 1.5rem;
-}
-
-nav div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-nav a {
-  color: #fff;
-  margin-left: 0;
-  padding: 6px 12px;
-  text-decoration: none;
-  font-size: 1rem;
-  transition: .3s;
-}
-
-nav a:hover {
-  color: #ffd700;
-}
-
-/* RESPONSIVO */
-@media (max-width: 768px) {
-  nav {
-    padding: 16px 20px;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  nav h2 {
-    font-size: 1.3rem;
-  }
-
-  nav a {
-    font-size: 0.9rem;
-    padding: 4px 8px;
-  }
-
-  main {
-    padding: 40px 16px;
-  }
-
-  .main-text h1 {
-    font-size: 1.8rem;
-  }
-}
-
-    .planos {
-      padding: 60px 20px;
-      text-align: center;
-      background-color: rgba(0,0,0,0.6); /* overlay para destacar */
+    .page-hero {
+      padding: 140px 60px 100px;
+      max-width: 1200px;
+      margin: 0 auto;
     }
 
-    .planos h2 {
-      font-size: 2.5em;
-      margin-bottom: 15px;
-      text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+    .planos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 48px;
     }
 
-    .planos p {
-      font-size: 1.2em;
-      margin-bottom: 40px;
-      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
-    }
-
-    .planos-container {
+    .plano-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 36px 28px;
       display: flex;
-      justify-content: center;
-      gap: 25px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
     }
 
-    .plano {
-      background-color: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 8px;
-      padding: 25px;
-      width: 280px;
-      transition: transform 0.3s ease;
+    .plano-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--border);
+      transition: background 0.2s;
     }
 
-    .plano:hover {
-      transform: scale(1.05);
+    .plano-card:hover { border-color: rgba(255,215,0,0.3); transform: translateY(-4px); }
+    .plano-card:hover::before { background: var(--accent); }
+
+    .plano-card.destaque {
+      border-color: rgba(255,215,0,0.3);
+      background: linear-gradient(160deg, rgba(255,215,0,0.06), var(--surface));
     }
 
-    .plano h3 {
-      margin-bottom: 15px;
-      color: #ffd700;
-    }
+    .plano-card.destaque::before { background: var(--accent); }
 
-    .plano p {
-      font-size: 0.95em;
-      margin-bottom: 20px;
-    }
-
-    .plano .preco {
-      display: block;
-      font-size: 1.2em;
-      font-weight: bold;
-      margin-bottom: 15px;
-      color: #fff;
-    }
-
-    .btn-assinar {
+    .plano-badge {
       display: inline-block;
-      padding: 10px 20px;
-      background-color: #ffd700;
+      background: var(--accent);
       color: #000;
-      text-decoration: none;
-      border-radius: 5px;
-      font-weight: bold;
-      transition: background 0.3s ease;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 2px;
+      width: fit-content;
     }
 
-    .btn-assinar:hover {
-      background-color: #e6c200;
+    .plano-nome {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
-/* WHATSAPP */
-.btn-whatsapp{
-  position:fixed;
-  bottom:20px;
-  right:20px;
-  width:60px;
-  height:60px;
-  z-index:999;
-}
 
-.btn-whatsapp img{
-  width:100%;
-}
+    .plano-preco {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
 
-/* FOOTER */
-footer{
-  background:#000;
-  text-align:center;
-  padding:10px 20px;
-}
+    .plano-preco span { font-size: 1rem; color: var(--muted); letter-spacing: 0.08em; }
 
-footer h3{
-  color:#ffd700;
-  margin-bottom:10px;
-}
+    .plano-desc {
+      font-size: 0.88rem;
+      color: var(--muted2);
+      line-height: 1.7;
+      flex: 1;
+    }
 
-footer p{
-  color:#aaa;
-  margin:8px 0;
-}
+    .plano-itens {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-footer hr{
-  margin:25px auto;
-  width:80%;
-  border-color:#333;
-}
+    .plano-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted2);
+    }
 
+    .plano-item-check {
+      width: 20px; height: 20px;
+      background: rgba(255,215,0,0.1);
+      border: 1px solid rgba(255,215,0,0.3);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
 
+    .planos-cta {
+      text-align: center;
+      margin-top: 48px;
+      padding-bottom: 100px;
+    }
+
+    .planos-cta p { color: var(--muted2); font-size: 0.9rem; margin-top: 16px; }
+
+    @media (max-width: 900px) {
+      .page-hero { padding: 120px 20px 60px; }
+      .planos-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-<!-- NAVBAR -->
-  <nav>
-    <h2>barbearia do fa</h2>
 
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">💈</div>
     <div>
-      <a href="index.html">Início</a>
-      <a href="galeria.html">Galeria</a>
-      <a href="planos.html">Planos</a>
-      <a href="servicos.html">nossos serviços</a>
+      <div class="nav-logo-text">DO <span>FA</span></div>
+      <div class="nav-logo-sub">Barbearia</div>
     </div>
-  </nav>
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Início</a>
+    <a href="galeria.html">Galeria</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="planos.html" class="active">Planos</a>
+    <a href="contato.html" class="nav-cta">Agendar</a>
+  </div>
+</nav>
 
-  <section id="planos" class="planos">
-    <h2>Nossos Planos</h2>
-    <p>Escolha o plano que combina com você e aproveite benefícios exclusivos.</p>
+<div class="page-hero">
+  <div class="reveal">
+    <div class="section-label">Assinaturas</div>
+    <div class="section-title">Nossos<br><span>Planos</span></div>
+    <p style="color:var(--muted2);margin-top:16px;font-size:0.95rem;line-height:1.7;max-width:480px">
+      Escolha o plano que combina com você e aproveite benefícios exclusivos todo mês.
+    </p>
+  </div>
 
-    <div class="planos-container">
-      <div class="plano">
-        <h3>Plano Básico</h3>
-        <p>Inclui 1 corte por mês, além de descontos exclusivos em todos os serviços adicionais para você.</p>
-        <span class="preco">R$ 80/mês</span>
-         <a href="contato.html" class="btn-assinar">Assinar</a>
+  <div class="planos-grid">
+    <div class="plano-card reveal">
+      <div class="plano-nome">Básico</div>
+      <div class="plano-preco">R$ 80 <span>/mês</span></div>
+      <div class="plano-desc">Ideal para quem quer manter o visual em dia com economia.</div>
+      <div class="plano-itens">
+        <div class="plano-item"><div class="plano-item-check">✓</div> 1 corte por mês</div>
+        <div class="plano-item"><div class="plano-item-check">✓</div> Desconto em serviços adicionais</div>
+        <div class="plano-item"><div class="plano-item-check">✓</div> Agendamento prioritário</div>
       </div>
+      <a href="contato.html" class="btn-ghost" style="text-align:center">Assinar agora →</a>
+    </div>
 
-      <div class="plano">
-        <h3>Plano Premium</h3>
-        <p>Inclui 2 cortes + 2 barbas por mês, além de prioridade no agendamento.</p>
-        <span class="preco">R$ 150/mês</span>
-         <a href="contato.html" class="btn-assinar">Assinar</a>
+    <div class="plano-card destaque reveal">
+      <div class="plano-badge">✦ Mais Popular</div>
+      <div class="plano-nome">Premium</div>
+      <div class="plano-preco">R$ 150 <span>/mês</span></div>
+      <div class="plano-desc">O equilíbrio perfeito entre custo e benefício para quem leva o estilo a sério.</div>
+      <div class="plano-itens">
+        <div class="plano-item"><div class="plano-item-check">✓</div> 2 cortes por mês</div>
+        <div class="plano-item"><div class="plano-item-check">✓</div> 2 barbas por mês</div>
+        <div class="plano-item"><div class="plano-item-check">✓</div> Prioridade no agendamento</div>
+        <div class="plano-item"><div class="plano-item-check">✓</div> Desconto em produtos</div>
       </div>
+      <a href="contato.html" class="btn-gold" style="text-align:center">Assinar agora →</a>
+    </div>
 
-      <div class="plano">
-        <h3>Plano VIP</h3>
-        <p>Cortes e barbas ilimitados, produtos exclusivos e atendimento personalizado.</p>
-        <span class="preco">R$ 300/mês</span>
-        <a href="contato.html" class="btn-assinar">Assinar</a>
+    <div class="plano-card reveal">
+      <div class="plano-nome">VIP</div>
+      <div class="plano-preco">R$ 300 <span>/mês</span></div>
+      <div class="plano-desc">Experiência completa sem limites para quem não abre mão do melhor.</div>
+      <div class="plano-itens">
+        <div class="plano-item"><div class="plano-item-check">✓</div> Cortes ilimitados</div>
+        <div class="plano-item"><div class="plano-item-check">✓</div> Barbas ilimitadas</div>
+        <div class="plano-item"><div class="plano-item-check">✓</div> Produtos exclusivos</div>
+        <div class="plano-item"><div class="plano-item-check">✓</div> Atendimento personalizado</div>
+        <div class="plano-item"><div class="plano-item-check">✓</div> Horário reservado</div>
+      </div>
+      <a href="contato.html" class="btn-ghost" style="text-align:center">Assinar agora →</a>
+    </div>
+  </div>
+
+  <div class="planos-cta reveal">
+    <p>Dúvidas sobre qual plano escolher?</p>
+    <a href="#" style="color:var(--accent);font-weight:600;font-size:0.9rem">Fale conosco pelo WhatsApp →</a>
+  </div>
+</div>
+
+<a href="#" class="btn-whatsapp"><img src="imagens/whatsapp.png" alt="WhatsApp"></a>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-text">DO <span>FA</span></div>
+        <p class="footer-desc">Cortes modernos, barba bem feita e atendimento de qualidade em um ambiente pensado pra você.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Páginas</h4>
+        <a href="index.html">Início</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="planos.html">Planos</a>
+        <a href="contato.html">Agendar</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <p>📍 Rua Exemplo, 123 — Centro</p>
+        <p>📞 (xx) xxxxxx-xxxx</p>
+        <p>✉ contato@barbearia.com.br</p>
+        <p>⏰ Seg–Sex: 9h–19h | Sáb: 9h–16h</p>
       </div>
     </div>
-  </section>
-    <!-- BOTÃO WHATS -->
-  <a href="#" class="btn-whatsapp">
-    <img src="imagens/whatsapp.png" alt="WhatsApp">
-  </a>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Barbearia do Fa — Todos os direitos reservados</div>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
 
-  <!-- RODAPÉ -->
-  <footer>
-
-    <h3>Barbearia do Fa</h3>
-
-    <p>📍 Rua Exemplo, 123 — Bairro Centro</p>
-    <p>📞 Telefone/WhatsApp: (xx) xxxxxx-xxxx</p>
-    <p>✉ Email: contato@barbearia.com.br</p>
-    <p>⏰ Seg–Sex: 9h às 19h | Sáb: 9h às 16h</p>
-
-    <hr>
-
-    <p>© 2026 Barbearia do Fa — Todos os direitos reservados</p>
-
-  </footer>
-</body></html>
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  reveals.forEach(r => r.classList.add('hidden'));
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.remove('hidden'); e.target.classList.add('visible'); }});
+  }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>

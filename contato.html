@@ -1,211 +1,302 @@
-
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
   <meta charset="UTF-8">
-  <title>Contato - Barbearia do Fá</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar — Barbearia do Fa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
   <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-    /* BODY */
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  color: #fff;
-  background-color: #000; /* 👈 cor de fundo base */
-  background-image: url('imagens/fundo-barbearia.jpg');
-  background-size: cover;
-  background-position: center top;
-  background-attachment: scroll;
-  background-repeat: no-repeat;
-}
-
-header{
-  padding: 15px 60px;
-}
-
-/* NAVBAR */
-nav {
-  background: #000;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 40px;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-nav h2 {
-  font-size: 1.5rem;
-}
-
-nav div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-nav a {
-  color: #fff;
-  margin-left: 0;
-  padding: 6px 12px;
-  text-decoration: none;
-  font-size: 1rem;
-  transition: .3s;
-}
-
-nav a:hover {
-  color: #ffd700;
-}
-
-/* RESPONSIVO */
-@media (max-width: 768px) {
-  nav {
-    padding: 16px 20px;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  nav h2 {
-    font-size: 1.3rem;
-  }
-
-  nav a {
-    font-size: 0.9rem;
-    padding: 4px 8px;
-  }
-
-  main {
-    padding: 40px 16px;
-  }
-
-  .main-text h1 {
-    font-size: 1.8rem;
-  }
-}
-    .form-container {
-      max-width: 500px;
-      margin: 80px auto;
-      background-color: rgba(0,0,0,0.7);
-      padding: 30px;
-      border-radius: 10px;
-      text-align: center;
+    .contato-wrap {
+      padding: 140px 60px 100px;
+      max-width: 1200px;
+      margin: 0 auto;
     }
 
-    .form-container h2 {
-      margin-bottom: 20px;
-      color: #ffd700;
+    .contato-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 48px;
     }
 
-    .form-container label {
-      display: block;
-      margin: 10px 0 5px;
-      text-align: left;
+    .contato-info { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+
+    .contato-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--muted2);
     }
 
-    .form-container input,
-    .form-container select,
-    .form-container textarea {
+    .contato-icon {
+      width: 44px; height: 44px;
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .contato-item-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .contato-item-val { font-weight: 500; color: var(--text); font-size: 0.9rem; }
+
+    .horarios {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .horario-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .horario-dia { font-size: 0.8rem; color: var(--muted2); }
+    .horario-hora { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; color: var(--accent); letter-spacing: 0.04em; }
+
+    /* Form */
+    .agenda-form { display: flex; flex-direction: column; gap: 14px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+
+    .form-field label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: 2px;
+      padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
       width: 100%;
-      padding: 10px;
-      border: none;
-      border-radius: 5px;
-      margin-bottom: 15px;
     }
 
-    .form-container button {
-      background-color: #ffd700;
-      color: #000;
-      padding: 12px 25px;
-      border: none;
-      border-radius: 5px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.3s;
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus { border-color: var(--accent); }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: var(--border2); }
+
+    .form-field select option { background: var(--surface); }
+    .form-field textarea { resize: none; line-height: 1.6; }
+
+    @media (max-width: 900px) {
+      .contato-wrap { padding: 120px 20px 60px; }
+      .contato-inner { grid-template-columns: 1fr; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+      .horarios { grid-template-columns: 1fr; }
     }
-
-    .form-container button:hover {
-      background-color: #e6c200;
-    }
-/* FOOTER */
-footer{
-  background:#000;
-  text-align:center;
-  padding:10px 20px;
-}
-
-footer h3{
-  color:#ffd700;
-  margin-bottom:10px;
-}
-
-footer p{
-  color:#aaa;
-  margin:8px 0;
-}
-
-footer hr{
-  margin:25px auto;
-  width:80%;
-  border-color:#333;
-}
-
   </style>
 </head>
 <body>
- <!-- NAVBAR -->
-  <nav>
-    <h2>barbearia do fa</h2>
 
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">💈</div>
     <div>
-      <a href="index.html">Início</a>
-      <a href="galeria.html">Galeria</a>
-      <a href="planos.html">Planos</a>
-      <a href="servicos.html">nossos serviços</a>
+      <div class="nav-logo-text">DO <span>FA</span></div>
+      <div class="nav-logo-sub">Barbearia</div>
     </div>
-  </nav>
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Início</a>
+    <a href="galeria.html">Galeria</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="planos.html">Planos</a>
+    <a href="contato.html" class="active nav-cta">Agendar</a>
+  </div>
+</nav>
 
-  <div class="form-container">
-    <h2>Assine seu Plano</h2>
-    <form action="enviar.php" method="post">
-      <label for="nome">Nome:</label>
-      <input type="text" id="nome" name="nome" required>
-
-      <label for="telefone">Telefone/WhatsApp:</label>
-      <input type="text" id="telefone" name="telefone" required>
-
-      <label for="plano">Plano escolhido:</label>
-      <select id="plano" name="plano" required>
-        <option value="">Selecione...</option>
-        <option value="basico">Plano Básico</option>
-        <option value="premium">Plano Premium</option>
-        <option value="vip">Plano VIP</option>
-      </select>
-
-      <label for="mensagem">Mensagem:</label>
-      <textarea id="mensagem" name="mensagem" rows="4" placeholder="Escreva alguma observação..."></textarea>
-
-      <button type="button" onclick="alert('Formulário enviado!')">Enviar</button>
-    </form>
+<div class="contato-wrap">
+  <div class="reveal">
+    <div class="section-label">Reservas</div>
+    <div class="section-title">Agende seu<br><span>Horário</span></div>
+    <p style="color:var(--muted2);margin-top:16px;font-size:0.95rem;line-height:1.7;max-width:480px">
+      Sem fila, sem espera. Agende pelo site e chegue na hora certa. Confirmamos em minutos.
+    </p>
   </div>
 
-   <!-- RODAPÉ -->
-  <footer>
+  <div class="contato-inner">
+    <div class="reveal">
+      <div class="contato-info">
+        <div class="contato-item">
+          <div class="contato-icon">📍</div>
+          <div>
+            <div class="contato-item-label">Endereço</div>
+            <div class="contato-item-val">Rua Exemplo, 123 — Bairro Centro</div>
+          </div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon">📞</div>
+          <div>
+            <div class="contato-item-label">WhatsApp</div>
+            <div class="contato-item-val">(xx) xxxxx-xxxx</div>
+          </div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon">✉️</div>
+          <div>
+            <div class="contato-item-label">E-mail</div>
+            <div class="contato-item-val">contato@barbearia.com.br</div>
+          </div>
+        </div>
+      </div>
 
-    <h3>Barbearia do Fa</h3>
+      <div class="horarios">
+        <div class="horario-item"><span class="horario-dia">Seg – Sex</span><span class="horario-hora">09h – 19h</span></div>
+        <div class="horario-item"><span class="horario-dia">Sábado</span><span class="horario-hora">09h – 16h</span></div>
+        <div class="horario-item"><span class="horario-dia">Domingo</span><span class="horario-hora">Fechado</span></div>
+        <div class="horario-item"><span class="horario-dia">Feriados</span><span class="horario-hora">10h – 14h</span></div>
+      </div>
+    </div>
 
-    <p>📍 Rua Exemplo, 123 — Bairro Centro</p>
-    <p>📞 Telefone/WhatsApp: (xx) xxxxxx-xxxx</p>
-    <p>✉ Email: contato@barbearia.com.br</p>
-    <p>⏰ Seg–Sex: 9h às 19h | Sáb: 9h às 16h</p>
+    <div class="reveal">
+      <form class="agenda-form" id="agendaForm" onsubmit="enviar(event)">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Nome</label>
+            <input type="text" id="a-nome" placeholder="Seu nome" required>
+          </div>
+          <div class="form-field">
+            <label>WhatsApp</label>
+            <input type="tel" id="a-tel" placeholder="(xx) 99999-9999" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Serviço ou Plano</label>
+          <select id="a-servico">
+            <option value="">Selecione...</option>
+            <optgroup label="Serviços">
+              <option>Corte Masculino — R$ 50</option>
+              <option>Barba — R$ 35</option>
+              <option>Combo Corte + Barba — R$ 75</option>
+              <option>Tratamento Capilar — R$ 60</option>
+              <option>Pigmentação — R$ 35</option>
+              <option>Sobrancelha — R$ 20</option>
+            </optgroup>
+            <optgroup label="Planos">
+              <option>Plano Básico — R$ 80/mês</option>
+              <option>Plano Premium — R$ 150/mês</option>
+              <option>Plano VIP — R$ 300/mês</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Data</label>
+            <input type="date" id="a-data" required>
+          </div>
+          <div class="form-field">
+            <label>Horário</label>
+            <select id="a-hora">
+              <option>09:00</option><option>09:30</option>
+              <option>10:00</option><option>10:30</option>
+              <option>11:00</option><option>11:30</option>
+              <option>13:00</option><option>13:30</option>
+              <option>14:00</option><option>14:30</option>
+              <option>15:00</option><option>15:30</option>
+              <option>16:00</option><option>16:30</option>
+              <option>17:00</option><option>17:30</option>
+              <option>18:00</option><option>18:30</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Observação (opcional)</label>
+          <textarea id="a-obs" rows="3" placeholder="Ex: quero degradê baixo com risco..."></textarea>
+        </div>
+        <button type="submit" class="btn-gold" id="a-btn" style="width:100%;padding:15px;border-radius:2px;">
+          Confirmar agendamento ✓
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
 
-    <hr>
+<a href="#" class="btn-whatsapp"><img src="imagens/whatsapp.png" alt="WhatsApp"></a>
 
-    <p>© 2026 Barbearia do Fa — Todos os direitos reservados</p>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-text">DO <span>FA</span></div>
+        <p class="footer-desc">Cortes modernos, barba bem feita e atendimento de qualidade em um ambiente pensado pra você.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Páginas</h4>
+        <a href="index.html">Início</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="planos.html">Planos</a>
+        <a href="contato.html">Agendar</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <p>📍 Rua Exemplo, 123 — Centro</p>
+        <p>📞 (xx) xxxxxx-xxxx</p>
+        <p>✉ contato@barbearia.com.br</p>
+        <p>⏰ Seg–Sex: 9h–19h | Sáb: 9h–16h</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Barbearia do Fa — Todos os direitos reservados</div>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
 
-  </footer>
+<script>
+  function enviar(event) {
+    event.preventDefault();
+    const btn = document.getElementById('a-btn');
+    btn.textContent = 'Confirmando...';
+    btn.disabled = true;
+    setTimeout(() => {
+      document.getElementById('agendaForm').innerHTML = `
+        <div style="text-align:center;padding:48px 20px;">
+          <div style="font-size:3rem;margin-bottom:16px;">✅</div>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.06em;margin-bottom:10px;color:var(--accent)">Agendado!</h3>
+          <p style="color:var(--muted2);line-height:1.6;font-size:0.9rem;">Em breve confirmaremos via WhatsApp.<br>Até lá! ✂️</p>
+        </div>
+      `;
+    }, 1500);
+  }
+
+  const reveals = document.querySelectorAll('.reveal');
+  reveals.forEach(r => r.classList.add('hidden'));
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.remove('hidden'); e.target.classList.add('visible'); }});
+  }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(r => observer.observe(r));
+</script>
 </body>
 </html>
