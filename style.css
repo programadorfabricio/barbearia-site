@@ -6,13 +6,13 @@
 }
 
 /* BODY */
-body{
-  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  color:#fff;
-  background-image:url('imagens/fundo-barbearia.jpg');
-  background-size:cover;
-  background-position:center;
-  background-attachment:fixed;
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+  background-image: url('imagens/fundo-barbearia.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll; /* 👈 troca fixed por scroll */
 }
 
 header{
